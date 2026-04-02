@@ -1,0 +1,1671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Systane | Find Your Dry Eye Solution | Al-Nahdi</title>
+<style>
+/* ============================================
+   CSS RESET & VARIABLES
+   ============================================ */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --brand-deep: #183B8C;
+  --brand-royal: #0B5ED7;
+  --brand-cyan: #15B5D1;
+  --sky-light: #EAF5FF;
+  --white: #FFFFFF;
+  --text-dark: #17324D;
+  --text-muted: #6F8499;
+  --green-cta: #138A5D;
+  --green-hover: #0F6E4A;
+  --ultra-green: #2E8B57;
+  --ultra-light: #E8F5E9;
+  --complete-purple: #5C2D91;
+  --complete-light: #F3E8FF;
+  --hydration-cyan: #00ACC1;
+  --hydration-light: #E0F7FA;
+  --border-soft: #D6E4F0;
+  --shadow-sm: 0 2px 8px rgba(24,59,140,0.08);
+  --shadow-md: 0 4px 20px rgba(24,59,140,0.12);
+  --shadow-lg: 0 8px 40px rgba(24,59,140,0.16);
+  --shadow-xl: 0 16px 60px rgba(24,59,140,0.2);
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --font: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font);
+  color: var(--text-dark);
+  background: var(--white);
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ============================================
+   UTILITY CLASSES
+   ============================================ */
+.container { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+.section-hidden { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.section-visible { opacity: 1; transform: translateY(0); }
+
+/* ============================================
+   HEADER / NAV BAR
+   ============================================ */
+.top-bar {
+  background: var(--white);
+  border-bottom: 1px solid var(--border-soft);
+  padding: 12px 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(12px);
+  background: rgba(255,255,255,0.95);
+}
+.top-bar .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.logo-systane {
+  font-size: 28px;
+  font-weight: 700;
+  font-style: italic;
+  color: var(--brand-deep);
+  letter-spacing: -0.5px;
+}
+.logo-systane span { font-size: 12px; vertical-align: super; font-style: normal; }
+.logo-nahdi {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--green-cta);
+  background: #E8F5E9;
+  padding: 6px 16px;
+  border-radius: 20px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+/* ============================================
+   HERO SECTION
+   ============================================ */
+.hero {
+  position: relative;
+  background: linear-gradient(135deg, #0A2463 0%, #183B8C 35%, #0B5ED7 70%, #15B5D1 100%);
+  padding: 80px 0 100px;
+  overflow: hidden;
+  min-height: 600px;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -20%;
+  width: 800px;
+  height: 800px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(21,181,209,0.15) 0%, transparent 70%);
+  animation: heroGlow 8s ease-in-out infinite alternate;
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 80px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 80'%3E%3Cpath fill='%23ffffff' d='M0,40 C360,80 720,0 1080,40 C1260,60 1380,50 1440,40 L1440,80 L0,80 Z'/%3E%3C/svg%3E") no-repeat bottom;
+  background-size: cover;
+}
+
+@keyframes heroGlow {
+  0% { transform: scale(1) translate(0,0); opacity: 0.5; }
+  100% { transform: scale(1.2) translate(-40px, 30px); opacity: 0.8; }
+}
+
+.hero-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+.hero-text { color: var(--white); }
+.hero-text h1 {
+  font-size: clamp(32px, 4vw, 48px);
+  font-weight: 800;
+  line-height: 1.15;
+  margin-bottom: 20px;
+  letter-spacing: -0.5px;
+}
+.hero-text p {
+  font-size: 18px;
+  opacity: 0.9;
+  margin-bottom: 36px;
+  max-width: 460px;
+  line-height: 1.7;
+}
+.hero-ctas { display: flex; gap: 16px; flex-wrap: wrap; }
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 32px;
+  background: var(--white);
+  color: var(--brand-deep);
+  font-size: 16px;
+  font-weight: 700;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: var(--transition);
+  text-decoration: none;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,0,0,0.2); }
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 32px;
+  background: transparent;
+  color: var(--white);
+  font-size: 16px;
+  font-weight: 600;
+  border: 2px solid rgba(255,255,255,0.5);
+  border-radius: 50px;
+  cursor: pointer;
+  transition: var(--transition);
+  text-decoration: none;
+}
+.btn-secondary:hover { border-color: var(--white); background: rgba(255,255,255,0.1); }
+
+.hero-visual {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+}
+
+/* Floating bubbles */
+.bubble {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.08);
+  animation: float 6s ease-in-out infinite;
+}
+.bubble:nth-child(1) { width: 80px; height: 80px; top: 10%; left: 5%; animation-delay: 0s; }
+.bubble:nth-child(2) { width: 50px; height: 50px; top: 60%; right: 10%; animation-delay: 2s; }
+.bubble:nth-child(3) { width: 35px; height: 35px; bottom: 20%; left: 20%; animation-delay: 4s; }
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-20px) scale(1.05); }
+}
+
+.hero-disclaimer {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  color: rgba(255,255,255,0.6);
+  font-size: 11px;
+  margin-top: 40px;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ============================================
+   PRODUCT PACK SVG STYLES
+   ============================================ */
+.pack-group { position: relative; width: 340px; height: 380px; }
+.pack-complete-hero {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 3;
+  filter: drop-shadow(0 20px 40px rgba(0,0,0,0.3));
+  animation: packFloat 4s ease-in-out infinite;
+}
+.pack-ultra-hero {
+  position: absolute;
+  left: 0;
+  top: 55%;
+  transform: translateY(-50%) scale(0.7);
+  z-index: 2;
+  opacity: 0.8;
+  filter: drop-shadow(0 10px 20px rgba(0,0,0,0.2));
+  animation: packFloat 4s ease-in-out infinite 1s;
+}
+.pack-hydration-hero {
+  position: absolute;
+  right: 0;
+  top: 55%;
+  transform: translateY(-50%) scale(0.7);
+  z-index: 2;
+  opacity: 0.8;
+  filter: drop-shadow(0 10px 20px rgba(0,0,0,0.2));
+  animation: packFloat 4s ease-in-out infinite 2s;
+}
+
+@keyframes packFloat {
+  0%, 100% { transform: translate(-50%, -50%) translateY(0); }
+  50% { transform: translate(-50%, -50%) translateY(-10px); }
+}
+.pack-ultra-hero { animation: packFloatSide 4s ease-in-out infinite 1s; }
+@keyframes packFloatSide {
+  0%, 100% { transform: translateY(-50%) scale(0.7) translateY(0); }
+  50% { transform: translateY(-50%) scale(0.7) translateY(-8px); }
+}
+.pack-hydration-hero { animation: packFloatSide2 4s ease-in-out infinite 2s; }
+@keyframes packFloatSide2 {
+  0%, 100% { transform: translateY(-50%) scale(0.7) translateY(0); }
+  50% { transform: translateY(-50%) scale(0.7) translateY(-8px); }
+}
+
+/* ============================================
+   SECTION COMMON
+   ============================================ */
+.section {
+  padding: 80px 0;
+}
+.section-title {
+  font-size: clamp(28px, 3.5vw, 40px);
+  font-weight: 800;
+  color: var(--brand-deep);
+  text-align: center;
+  margin-bottom: 12px;
+  letter-spacing: -0.3px;
+}
+.section-sub {
+  font-size: 17px;
+  color: var(--text-muted);
+  text-align: center;
+  margin-bottom: 48px;
+  max-width: 540px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ============================================
+   WAVE DIVIDER
+   ============================================ */
+.wave-divider {
+  width: 100%;
+  height: 60px;
+  overflow: hidden;
+}
+.wave-divider svg { width: 100%; height: 100%; display: block; }
+
+/* ============================================
+   RISK FACTOR CARDS
+   ============================================ */
+#riskSection { background: var(--sky-light); }
+.risk-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+.risk-card {
+  background: var(--white);
+  border: 2px solid transparent;
+  border-radius: var(--radius-lg);
+  padding: 36px 28px;
+  text-align: center;
+  cursor: pointer;
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+.risk-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-lg);
+  border: 2px solid transparent;
+  transition: var(--transition);
+}
+.risk-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+.risk-card:hover::before { border-color: var(--brand-royal); }
+.risk-card.selected {
+  border-color: var(--brand-deep);
+  background: linear-gradient(135deg, #EAF5FF 0%, #F0F4FF 100%);
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-4px);
+}
+.risk-card.selected::after {
+  content: '✓';
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  width: 28px;
+  height: 28px;
+  background: var(--brand-deep);
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 700;
+}
+.risk-icon {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 20px;
+}
+.risk-card h3 {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--brand-deep);
+  margin-bottom: 8px;
+}
+.risk-card p {
+  font-size: 14px;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+/* ============================================
+   SYMPTOM CHIPS
+   ============================================ */
+#symptomSection { background: var(--white); }
+.symptom-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+  max-width: 700px;
+  margin: 0 auto 40px;
+}
+.symptom-chip {
+  padding: 12px 24px;
+  border: 2px solid var(--border-soft);
+  border-radius: 50px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-dark);
+  cursor: pointer;
+  transition: var(--transition);
+  background: var(--white);
+  user-select: none;
+}
+.symptom-chip:hover {
+  border-color: var(--brand-royal);
+  color: var(--brand-royal);
+  background: #F0F4FF;
+}
+.symptom-chip.selected {
+  border-color: var(--brand-deep);
+  background: var(--brand-deep);
+  color: var(--white);
+  box-shadow: 0 2px 12px rgba(24,59,140,0.25);
+}
+.symptom-helper {
+  text-align: center;
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-top: 16px;
+}
+.cta-center {
+  display: flex;
+  justify-content: center;
+  margin-top: 36px;
+}
+.btn-quiz {
+  padding: 18px 44px;
+  font-size: 17px;
+  font-weight: 700;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: var(--transition);
+  color: var(--white);
+  background: linear-gradient(135deg, var(--brand-deep) 0%, var(--brand-royal) 100%);
+  box-shadow: 0 4px 20px rgba(24,59,140,0.3);
+}
+.btn-quiz:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(24,59,140,0.4); }
+.btn-quiz:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ============================================
+   QUIZ SECTION
+   ============================================ */
+#quizSection {
+  background: linear-gradient(180deg, var(--sky-light) 0%, var(--white) 100%);
+  display: none;
+}
+.quiz-container {
+  max-width: 620px;
+  margin: 0 auto;
+  background: var(--white);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-xl);
+  overflow: hidden;
+}
+.quiz-progress {
+  height: 6px;
+  background: #E8EDF2;
+  position: relative;
+}
+.quiz-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--brand-deep), var(--brand-cyan));
+  transition: width 0.5s ease;
+  border-radius: 3px;
+}
+.quiz-step-indicator {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  padding: 24px 0 0;
+}
+.step-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #D6E4F0;
+  transition: var(--transition);
+}
+.step-dot.active { background: var(--brand-deep); transform: scale(1.2); }
+.step-dot.done { background: var(--green-cta); }
+
+.quiz-body {
+  padding: 40px 48px 48px;
+  text-align: center;
+}
+.quiz-question {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--brand-deep);
+  margin-bottom: 8px;
+  animation: fadeSlideUp 0.4s ease;
+}
+.quiz-helper {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin-bottom: 32px;
+}
+.quiz-options {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 36px;
+}
+.quiz-option {
+  padding: 18px 28px;
+  border: 2px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-dark);
+  cursor: pointer;
+  transition: var(--transition);
+  background: var(--white);
+  text-align: center;
+}
+.quiz-option:hover {
+  border-color: var(--brand-royal);
+  background: #F0F4FF;
+}
+.quiz-option.selected {
+  border-color: var(--brand-deep);
+  background: linear-gradient(135deg, #E8EFFF 0%, #EAF5FF 100%);
+  color: var(--brand-deep);
+  box-shadow: 0 2px 12px rgba(24,59,140,0.15);
+}
+.quiz-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.btn-back {
+  padding: 12px 24px;
+  border: 2px solid var(--border-soft);
+  border-radius: 50px;
+  background: var(--white);
+  color: var(--text-muted);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+}
+.btn-back:hover { border-color: var(--brand-royal); color: var(--text-dark); }
+.btn-next {
+  padding: 14px 36px;
+  border: none;
+  border-radius: 50px;
+  background: linear-gradient(135deg, var(--brand-deep), var(--brand-royal));
+  color: var(--white);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: var(--transition);
+  box-shadow: 0 4px 16px rgba(24,59,140,0.3);
+}
+.btn-next:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 6px 24px rgba(24,59,140,0.4); }
+.btn-next:disabled { opacity: 0.4; cursor: not-allowed; }
+
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================
+   RECOMMENDATION SECTION
+   ============================================ */
+#recommendSection {
+  display: none;
+  padding: 80px 0 60px;
+  background: linear-gradient(180deg, var(--sky-light) 0%, var(--white) 60%);
+}
+.reco-card {
+  max-width: 800px;
+  margin: 0 auto;
+  background: var(--white);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-xl);
+  overflow: hidden;
+  animation: fadeSlideUp 0.6s ease;
+}
+.reco-header {
+  padding: 40px 48px 0;
+  text-align: center;
+}
+.reco-header h2 {
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+.reco-header h3 {
+  font-size: 32px;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+.reco-header .reco-tagline {
+  font-size: 17px;
+  color: var(--text-muted);
+  margin-bottom: 32px;
+}
+.reco-body {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 40px;
+  padding: 0 48px 40px;
+  align-items: start;
+}
+.reco-pack-visual {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+.reco-details { padding-top: 8px; }
+.reco-benefits {
+  list-style: none;
+  margin-bottom: 24px;
+}
+.reco-benefits li {
+  padding: 8px 0;
+  font-size: 15px;
+  color: var(--text-dark);
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.reco-benefits li::before {
+  content: '✓';
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 800;
+  color: white;
+}
+.reco-why {
+  background: var(--sky-light);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  margin-bottom: 28px;
+}
+.reco-why h4 {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--brand-deep);
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+.reco-why p {
+  font-size: 14px;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+.reco-ctas { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+.btn-buy {
+  padding: 16px 36px;
+  border: none;
+  border-radius: 50px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--white);
+  background: linear-gradient(135deg, var(--green-cta), var(--green-hover));
+  cursor: pointer;
+  transition: var(--transition);
+  text-decoration: none;
+  box-shadow: 0 4px 16px rgba(19,138,93,0.3);
+}
+.btn-buy:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(19,138,93,0.4); }
+.btn-learn {
+  padding: 14px 28px;
+  border: 2px solid var(--border-soft);
+  border-radius: 50px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-dark);
+  background: var(--white);
+  cursor: pointer;
+  transition: var(--transition);
+  text-decoration: none;
+}
+.btn-learn:hover { border-color: var(--brand-royal); color: var(--brand-royal); }
+.btn-retake {
+  font-size: 14px;
+  color: var(--text-muted);
+  text-decoration: underline;
+  cursor: pointer;
+  background: none;
+  border: none;
+  font-family: inherit;
+  transition: var(--transition);
+}
+.btn-retake:hover { color: var(--brand-deep); }
+
+/* Color themes for reco */
+.reco-complete .reco-header h3 { color: var(--complete-purple); }
+.reco-complete .reco-benefits li::before { background: var(--complete-purple); }
+.reco-ultra .reco-header h3 { color: var(--ultra-green); }
+.reco-ultra .reco-benefits li::before { background: var(--ultra-green); }
+.reco-hydration .reco-header h3 { color: var(--hydration-cyan); }
+.reco-hydration .reco-benefits li::before { background: var(--hydration-cyan); }
+
+/* ============================================
+   PRODUCT FAMILY COMPARISON
+   ============================================ */
+#familySection { background: var(--white); }
+.family-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  max-width: 960px;
+  margin: 0 auto;
+}
+.family-card {
+  border-radius: var(--radius-lg);
+  padding: 36px 28px;
+  text-align: center;
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+  border: 2px solid transparent;
+}
+.family-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+.family-card.card-complete {
+  background: linear-gradient(160deg, #F8F0FF 0%, #EDE0FF 100%);
+  border-color: var(--complete-purple);
+}
+.family-card.card-complete .family-badge {
+  background: var(--complete-purple);
+}
+.family-card.card-ultra {
+  background: linear-gradient(160deg, #F0F9F0 0%, #E0F2E0 100%);
+}
+.family-card.card-hydration {
+  background: linear-gradient(160deg, #E8FCFF 0%, #D0F4FA 100%);
+}
+.family-badge {
+  display: inline-block;
+  padding: 4px 14px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  color: white;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 16px;
+}
+.family-card.card-ultra .family-badge { background: var(--ultra-green); }
+.family-card.card-hydration .family-badge { background: var(--hydration-cyan); }
+
+.family-card h3 {
+  font-size: 20px;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+.family-card.card-complete h3 { color: var(--complete-purple); }
+.family-card.card-ultra h3 { color: var(--ultra-green); }
+.family-card.card-hydration h3 { color: var(--hydration-cyan); }
+
+.family-card .family-label {
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+}
+.family-card.card-complete .family-label { color: var(--complete-purple); }
+.family-card.card-ultra .family-label { color: var(--ultra-green); }
+.family-card.card-hydration .family-label { color: var(--hydration-cyan); }
+
+.family-card p {
+  font-size: 14px;
+  color: var(--text-muted);
+  line-height: 1.5;
+  margin-bottom: 20px;
+}
+.family-cta {
+  padding: 10px 24px;
+  border-radius: 50px;
+  font-size: 14px;
+  font-weight: 600;
+  border: 2px solid;
+  background: transparent;
+  cursor: pointer;
+  transition: var(--transition);
+}
+.family-card.card-complete .family-cta { border-color: var(--complete-purple); color: var(--complete-purple); }
+.family-card.card-complete .family-cta:hover { background: var(--complete-purple); color: white; }
+.family-card.card-ultra .family-cta { border-color: var(--ultra-green); color: var(--ultra-green); }
+.family-card.card-ultra .family-cta:hover { background: var(--ultra-green); color: white; }
+.family-card.card-hydration .family-cta { border-color: var(--hydration-cyan); color: var(--hydration-cyan); }
+.family-card.card-hydration .family-cta:hover { background: var(--hydration-cyan); color: white; }
+
+/* Star badge for Complete */
+.family-card.card-complete::before {
+  content: '★ Recommended';
+  position: absolute;
+  top: 14px;
+  right: -28px;
+  transform: rotate(35deg);
+  background: var(--complete-purple);
+  color: white;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 4px 36px;
+  letter-spacing: 0.5px;
+}
+
+/* Pack SVG container in family card */
+.family-pack { margin: 16px auto 20px; height: 160px; display: flex; align-items: center; justify-content: center; }
+
+/* ============================================
+   FOOTER
+   ============================================ */
+.footer {
+  background: var(--brand-deep);
+  color: rgba(255,255,255,0.7);
+  padding: 48px 0;
+}
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 32px;
+}
+.footer-brand { max-width: 400px; }
+.footer-brand .logo-systane { color: white; margin-bottom: 12px; display: block; }
+.footer-brand p { font-size: 13px; line-height: 1.7; }
+.footer-nahdi {
+  text-align: right;
+}
+.footer-nahdi .nahdi-placeholder {
+  display: inline-block;
+  padding: 8px 24px;
+  border: 1px solid rgba(255,255,255,0.3);
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: rgba(255,255,255,0.5);
+  margin-bottom: 12px;
+}
+.footer-nahdi p {
+  font-size: 12px;
+  opacity: 0.5;
+}
+.footer-disclaimer {
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  font-size: 11px;
+  line-height: 1.7;
+  opacity: 0.5;
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 900px) {
+  .hero-inner { grid-template-columns: 1fr; text-align: center; }
+  .hero-text p { margin-left: auto; margin-right: auto; }
+  .hero-ctas { justify-content: center; }
+  .hero-visual { min-height: 280px; }
+  .pack-group { transform: scale(0.8); }
+  .risk-cards { grid-template-columns: 1fr; max-width: 400px; }
+  .reco-body { grid-template-columns: 1fr; }
+  .reco-pack-visual { order: -1; }
+  .family-grid { grid-template-columns: 1fr; max-width: 380px; margin: 0 auto; }
+  .footer-inner { flex-direction: column; }
+  .footer-nahdi { text-align: left; }
+  .family-card.card-complete::before { display: none; }
+}
+@media (max-width: 600px) {
+  .hero { padding: 50px 0 80px; }
+  .hero-text h1 { font-size: 28px; }
+  .quiz-body { padding: 28px 24px 36px; }
+  .reco-card { margin: 0 12px; }
+  .reco-body { padding: 0 24px 32px; }
+  .reco-header { padding: 28px 24px 0; }
+  .reco-ctas { flex-direction: column; width: 100%; }
+  .btn-buy, .btn-learn { width: 100%; text-align: center; justify-content: center; }
+}
+
+/* ============================================
+   SCROLL ANIMATIONS
+   ============================================ */
+.fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.fade-in.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- ============================================
+     TOP BAR
+     ============================================ -->
+<nav class="top-bar">
+  <div class="container">
+    <div class="logo-systane">Systane<span>®</span></div>
+    <div class="logo-nahdi">Al-Nahdi</div>
+  </div>
+</nav>
+
+<!-- ============================================
+     HERO SECTION
+     ============================================ -->
+<section class="hero" id="hero">
+  <div class="container">
+    <div class="hero-inner">
+      <div class="hero-text">
+        <h1>Find the right Systane solution for your dry eyes</h1>
+        <p>Take a quick guided quiz to discover the product best suited to your symptoms.</p>
+        <div class="hero-ctas">
+          <button class="btn-primary" onclick="scrollToSection('riskSection')">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" stroke="#183B8C" stroke-width="2"/><path d="M10 6v5l3 2" stroke="#183B8C" stroke-width="2" stroke-linecap="round"/></svg>
+            Start My Dry Eye Quiz
+          </button>
+          <a href="#familySection" class="btn-secondary" onclick="event.preventDefault();scrollToSection('familySection')">Explore Systane Solutions</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="pack-group">
+          <!-- Ultra (left, smaller) -->
+          <div class="pack-ultra-hero">
+            <svg width="100" height="200" viewBox="0 0 100 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="5" y="10" width="90" height="180" rx="8" fill="white" stroke="#D0D0D0" stroke-width="1"/>
+              <rect x="5" y="10" width="90" height="36" rx="8" fill="#2E8B57"/>
+              <text x="50" y="28" text-anchor="middle" font-size="11" font-weight="800" fill="white" font-family="Segoe UI,sans-serif">Systane</text>
+              <text x="50" y="42" text-anchor="middle" font-size="7" font-weight="700" fill="white" font-family="Segoe UI,sans-serif">®</text>
+              <rect x="15" y="54" width="70" height="18" rx="3" fill="#2E8B57"/>
+              <text x="50" y="66" text-anchor="middle" font-size="10" font-weight="800" fill="white" font-family="Segoe UI,sans-serif">ULTRA</text>
+              <rect x="15" y="78" width="70" height="12" rx="2" fill="#FF8C00"/>
+              <text x="50" y="87" text-anchor="middle" font-size="7" font-weight="700" fill="white" font-family="Segoe UI,sans-serif">Preservative-Free</text>
+              <text x="50" y="104" text-anchor="middle" font-size="7" font-weight="700" fill="#2E8B57" font-family="Segoe UI,sans-serif">FAST ACTING</text>
+              <text x="50" y="114" text-anchor="middle" font-size="6" fill="#666" font-family="Segoe UI,sans-serif">Dry Eye Relief</text>
+              <circle cx="50" cy="145" rx="25" ry="20" fill="#E8F5E9" opacity="0.5"/>
+              <ellipse cx="50" cy="145" rx="18" ry="14" fill="none" stroke="#2E8B57" stroke-width="1.5"/>
+              <circle cx="50" cy="145" r="6" fill="#2E8B57" opacity="0.3"/>
+              <rect x="25" y="170" width="50" height="12" rx="2" fill="#F5F5F5"/>
+              <text x="50" y="179" text-anchor="middle" font-size="6" font-weight="700" fill="#888" font-family="Segoe UI,sans-serif">Alcon</text>
+            </svg>
+          </div>
+          <!-- Complete (center, large) -->
+          <div class="pack-complete-hero">
+            <svg width="140" height="280" viewBox="0 0 140 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="5" y="10" width="130" height="260" rx="10" fill="white" stroke="#D0D0D0" stroke-width="1.5"/>
+              <rect x="5" y="10" width="130" height="50" rx="10" fill="#5C2D91"/>
+              <text x="70" y="35" text-anchor="middle" font-size="16" font-weight="800" fill="white" font-family="Segoe UI,sans-serif">Systane</text>
+              <text x="110" y="25" font-size="8" font-weight="700" fill="white" font-family="Segoe UI,sans-serif">®</text>
+              <circle cx="28" cy="36" r="14" fill="rgba(255,255,255,0.15)"/>
+              <text x="28" y="33" text-anchor="middle" font-size="9" font-weight="800" fill="white" font-family="Segoe UI,sans-serif">8</text>
+              <text x="28" y="41" text-anchor="middle" font-size="5" font-weight="700" fill="white" font-family="Segoe UI,sans-serif">hr</text>
+              <text x="28" y="48" text-anchor="middle" font-size="4" font-weight="600" fill="rgba(255,255,255,0.7)" font-family="Segoe UI,sans-serif">RELIEF</text>
+              <rect x="20" y="70" width="100" height="26" rx="4" fill="#5C2D91"/>
+              <text x="70" y="87" text-anchor="middle" font-size="14" font-weight="900" fill="white" font-family="Segoe UI,sans-serif">COMPLETE</text>
+              <text x="70" y="106" text-anchor="middle" font-size="7" fill="#888" font-family="Segoe UI,sans-serif">Lubricant Eye Drops</text>
+              <rect x="20" y="112" width="100" height="16" rx="3" fill="#FF8C00"/>
+              <text x="70" y="123" text-anchor="middle" font-size="8" font-weight="700" fill="white" font-family="Segoe UI,sans-serif">Preservative-Free</text>
+              <text x="70" y="144" text-anchor="middle" font-size="10" font-weight="800" fill="#5C2D91" font-family="Segoe UI,sans-serif">MULTI-SYMPTOM</text>
+              <text x="70" y="156" text-anchor="middle" font-size="8" fill="#666" font-family="Segoe UI,sans-serif">Dry Eye Relief</text>
+              <ellipse cx="70" cy="195" rx="35" ry="28" fill="#F3E8FF" opacity="0.6"/>
+              <ellipse cx="70" cy="195" rx="25" ry="20" fill="none" stroke="#5C2D91" stroke-width="2"/>
+              <circle cx="70" cy="195" r="10" fill="#5C2D91" opacity="0.2"/>
+              <circle cx="70" cy="195" r="5" fill="#5C2D91" opacity="0.4"/>
+              <rect x="35" y="240" width="70" height="18" rx="3" fill="#F5F5F5"/>
+              <text x="70" y="252" text-anchor="middle" font-size="10" font-weight="700" fill="#888" font-family="Segoe UI,sans-serif">Alcon</text>
+            </svg>
+          </div>
+          <!-- Hydration (right, smaller) -->
+          <div class="pack-hydration-hero">
+            <svg width="100" height="200" viewBox="0 0 100 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="5" y="10" width="90" height="180" rx="8" fill="white" stroke="#D0D0D0" stroke-width="1"/>
+              <rect x="5" y="10" width="90" height="36" rx="8" fill="#00ACC1"/>
+              <text x="50" y="28" text-anchor="middle" font-size="11" font-weight="800" fill="white" font-family="Segoe UI,sans-serif">Systane</text>
+              <text x="80" y="20" font-size="6" font-weight="700" fill="white" font-family="Segoe UI,sans-serif">®</text>
+              <rect x="15" y="54" width="70" height="18" rx="3" fill="#00ACC1"/>
+              <text x="50" y="66" text-anchor="middle" font-size="8" font-weight="800" fill="white" font-family="Segoe UI,sans-serif">HYDRATION</text>
+              <rect x="15" y="78" width="70" height="12" rx="2" fill="#FF8C00"/>
+              <text x="50" y="87" text-anchor="middle" font-size="7" font-weight="700" fill="white" font-family="Segoe UI,sans-serif">Preservative-Free</text>
+              <text x="50" y="104" text-anchor="middle" font-size="7" font-weight="700" fill="#00ACC1" font-family="Segoe UI,sans-serif">LONG-LASTING</text>
+              <text x="50" y="114" text-anchor="middle" font-size="6" fill="#666" font-family="Segoe UI,sans-serif">Dry Eye Relief</text>
+              <circle cx="50" cy="145" rx="25" ry="20" fill="#E0F7FA" opacity="0.5"/>
+              <ellipse cx="50" cy="145" rx="18" ry="14" fill="none" stroke="#00ACC1" stroke-width="1.5"/>
+              <circle cx="50" cy="145" r="6" fill="#00ACC1" opacity="0.3"/>
+              <rect x="25" y="170" width="50" height="12" rx="2" fill="#F5F5F5"/>
+              <text x="50" y="179" text-anchor="middle" font-size="6" font-weight="700" fill="#888" font-family="Segoe UI,sans-serif">Alcon</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-disclaimer">
+      This tool is designed to enhance clarity in selecting the most suitable Systane product based on the presented criteria. This is not to be used for diagnostic purposes.
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     RISK FACTOR SECTION
+     ============================================ -->
+<section class="section" id="riskSection">
+  <div class="container">
+    <h2 class="section-title fade-in">What's Causing Your Dry Eyes?</h2>
+    <p class="section-sub fade-in">Choose the option that best matches your situation.</p>
+    <div class="risk-cards fade-in">
+      <!-- Screen Time -->
+      <div class="risk-card" onclick="selectRisk(this, 'screens')">
+        <div class="risk-icon">
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="8" y="12" width="48" height="32" rx="4" stroke="#183B8C" stroke-width="2.5" fill="#EAF5FF"/>
+            <rect x="14" y="18" width="36" height="20" rx="2" fill="#0B5ED7" opacity="0.15"/>
+            <line x1="32" y1="44" x2="32" y2="52" stroke="#183B8C" stroke-width="2.5"/>
+            <line x1="22" y1="52" x2="42" y2="52" stroke="#183B8C" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="32" cy="28" r="6" stroke="#0B5ED7" stroke-width="2" fill="none"/>
+            <circle cx="32" cy="28" r="2" fill="#0B5ED7"/>
+          </svg>
+        </div>
+        <h3>Dry Eyes from Screens</h3>
+        <p>Extended screen time, digital device use, and modern lifestyle factors affecting your eyes.</p>
+      </div>
+      <!-- Health Conditions -->
+      <div class="risk-card" onclick="selectRisk(this, 'health')">
+        <div class="risk-icon">
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="12" y="8" width="40" height="48" rx="4" stroke="#183B8C" stroke-width="2.5" fill="#EAF5FF"/>
+            <path d="M28 16h8M28 24h8M28 32h8" stroke="#0B5ED7" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
+            <rect x="18" y="14" width="6" height="6" rx="1" stroke="#183B8C" stroke-width="1.5" fill="none"/>
+            <rect x="18" y="22" width="6" height="6" rx="1" stroke="#183B8C" stroke-width="1.5" fill="none"/>
+            <rect x="18" y="30" width="6" height="6" rx="1" stroke="#183B8C" stroke-width="1.5" fill="none"/>
+            <path d="M32 40v8M28 44h8" stroke="#0B5ED7" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h3>Dry Eyes Linked to Health Conditions</h3>
+        <p>Autoimmune disorders, hormonal changes, or chronic conditions that affect tear production.</p>
+      </div>
+      <!-- Medications -->
+      <div class="risk-card" onclick="selectRisk(this, 'medications')">
+        <div class="risk-icon">
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="16" y="20" width="32" height="28" rx="6" stroke="#183B8C" stroke-width="2.5" fill="#EAF5FF" transform="rotate(-20 32 34)"/>
+            <line x1="32" y1="22" x2="32" y2="46" stroke="#0B5ED7" stroke-width="1.5" stroke-dasharray="2 2" transform="rotate(-20 32 34)"/>
+            <circle cx="24" cy="32" r="3" fill="#0B5ED7" opacity="0.3"/>
+            <circle cx="40" cy="36" r="3" fill="#15B5D1" opacity="0.3"/>
+            <path d="M26 14l4-6M38 14l-4-6" stroke="#183B8C" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h3>Dry Eyes Caused by Medications or Procedures</h3>
+        <p>Post-surgery effects, prescribed medications, or medical procedures that impact eye moisture.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     SYMPTOM SECTION
+     ============================================ -->
+<section class="section" id="symptomSection" style="display:none;">
+  <div class="container">
+    <h2 class="section-title fade-in">Dry Eye Symptoms</h2>
+    <p class="section-sub fade-in">Select all the symptoms you experience.</p>
+    <div class="symptom-grid fade-in" id="symptomGrid">
+      <div class="symptom-chip" onclick="toggleSymptom(this)">Dryness</div>
+      <div class="symptom-chip" onclick="toggleSymptom(this)">Irritation</div>
+      <div class="symptom-chip" onclick="toggleSymptom(this)">Burning</div>
+      <div class="symptom-chip" onclick="toggleSymptom(this)">Blurry Vision</div>
+      <div class="symptom-chip" onclick="toggleSymptom(this)">Tired Eyes</div>
+      <div class="symptom-chip" onclick="toggleSymptom(this)">Watery Eyes</div>
+      <div class="symptom-chip" onclick="toggleSymptom(this)">Sore Eyes</div>
+      <div class="symptom-chip" onclick="toggleSymptom(this)">Aching Eyes</div>
+      <div class="symptom-chip" onclick="toggleSymptom(this)">Eye Fatigue</div>
+      <div class="symptom-chip" onclick="toggleSymptom(this)">Gritty Feeling</div>
+      <div class="symptom-chip" onclick="toggleSymptom(this)">Sensitivity</div>
+      <div class="symptom-chip" onclick="toggleSymptom(this)">Redness</div>
+    </div>
+    <div class="cta-center">
+      <button class="btn-quiz" id="startQuizBtn" disabled onclick="startQuiz()">Start My Dry Eye Quiz</button>
+    </div>
+    <p class="symptom-helper fade-in">Your answers help us guide you to the most suitable Systane product.</p>
+  </div>
+</section>
+
+<!-- ============================================
+     QUIZ SECTION
+     ============================================ -->
+<section class="section" id="quizSection">
+  <div class="container">
+    <h2 class="section-title" style="margin-bottom: 32px;">Your Dry Eye Quiz</h2>
+    <div class="quiz-container">
+      <div class="quiz-progress">
+        <div class="quiz-progress-fill" id="quizProgressFill" style="width: 50%"></div>
+      </div>
+      <div class="quiz-step-indicator" id="quizStepIndicator">
+        <div class="step-dot active"></div>
+        <div class="step-dot"></div>
+      </div>
+      <div class="quiz-body" id="quizBody">
+        <!-- Dynamically rendered -->
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     RECOMMENDATION SECTION
+     ============================================ -->
+<section id="recommendSection">
+  <div class="container">
+    <h2 class="section-title" style="margin-bottom: 36px;">Your Recommended Systane Solution</h2>
+    <div id="recoContent">
+      <!-- Dynamically rendered -->
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     WAVE DIVIDER
+     ============================================ -->
+<div class="wave-divider">
+  <svg viewBox="0 0 1440 60" preserveAspectRatio="none">
+    <path fill="#EAF5FF" d="M0,20 C480,60 960,0 1440,20 L1440,60 L0,60 Z"/>
+  </svg>
+</div>
+
+<!-- ============================================
+     PRODUCT FAMILY SECTION
+     ============================================ -->
+<section class="section" id="familySection" style="background: var(--sky-light);">
+  <div class="container">
+    <h2 class="section-title fade-in">Explore the Systane Family</h2>
+    <p class="section-sub fade-in">Three preservative-free solutions, each powered by HP-Guar technology.</p>
+    <div class="family-grid">
+      <!-- Complete -->
+      <div class="family-card card-complete fade-in">
+        <span class="family-badge">Most Popular</span>
+        <div class="family-pack">
+          <svg width="90" height="150" viewBox="0 0 100 170" fill="none">
+            <rect x="10" y="5" width="80" height="160" rx="8" fill="white" stroke="#D0D0D0" stroke-width="1"/>
+            <rect x="10" y="5" width="80" height="30" rx="8" fill="#5C2D91"/>
+            <text x="50" y="23" text-anchor="middle" font-size="12" font-weight="800" fill="white" font-family="Segoe UI,sans-serif">Systane®</text>
+            <rect x="18" y="42" width="64" height="16" rx="3" fill="#5C2D91"/>
+            <text x="50" y="53" text-anchor="middle" font-size="9" font-weight="800" fill="white" font-family="Segoe UI,sans-serif">COMPLETE</text>
+            <rect x="18" y="62" width="64" height="10" rx="2" fill="#FF8C00"/>
+            <text x="50" y="70" text-anchor="middle" font-size="6" font-weight="700" fill="white" font-family="Segoe UI,sans-serif">Preservative-Free</text>
+            <text x="50" y="86" text-anchor="middle" font-size="7" font-weight="700" fill="#5C2D91" font-family="Segoe UI,sans-serif">MULTI-SYMPTOM</text>
+            <ellipse cx="50" cy="115" rx="20" ry="16" fill="#F3E8FF" opacity="0.6"/>
+            <ellipse cx="50" cy="115" rx="14" ry="11" fill="none" stroke="#5C2D91" stroke-width="1.5"/>
+            <rect x="30" y="140" width="40" height="12" rx="2" fill="#F5F5F5"/>
+            <text x="50" y="149" text-anchor="middle" font-size="7" font-weight="700" fill="#888" font-family="Segoe UI,sans-serif">Alcon</text>
+          </svg>
+        </div>
+        <h3>Systane Complete PF</h3>
+        <div class="family-label">Multi-Symptom Relief</div>
+        <p>Clinically proven all-in-one formula for multi-symptom dry eye relief, up to 8 hours of comfort.</p>
+        <button class="family-cta" onclick="scrollToSection('riskSection')">Find Your Solution</button>
+      </div>
+      <!-- Ultra -->
+      <div class="family-card card-ultra fade-in">
+        <span class="family-badge">Fast Acting</span>
+        <div class="family-pack">
+          <svg width="90" height="150" viewBox="0 0 100 170" fill="none">
+            <rect x="10" y="5" width="80" height="160" rx="8" fill="white" stroke="#D0D0D0" stroke-width="1"/>
+            <rect x="10" y="5" width="80" height="30" rx="8" fill="#2E8B57"/>
+            <text x="50" y="23" text-anchor="middle" font-size="12" font-weight="800" fill="white" font-family="Segoe UI,sans-serif">Systane®</text>
+            <rect x="18" y="42" width="64" height="16" rx="3" fill="#2E8B57"/>
+            <text x="50" y="53" text-anchor="middle" font-size="10" font-weight="800" fill="white" font-family="Segoe UI,sans-serif">ULTRA</text>
+            <rect x="18" y="62" width="64" height="10" rx="2" fill="#FF8C00"/>
+            <text x="50" y="70" text-anchor="middle" font-size="6" font-weight="700" fill="white" font-family="Segoe UI,sans-serif">Preservative-Free</text>
+            <text x="50" y="86" text-anchor="middle" font-size="7" font-weight="700" fill="#2E8B57" font-family="Segoe UI,sans-serif">FAST ACTING</text>
+            <ellipse cx="50" cy="115" rx="20" ry="16" fill="#E8F5E9" opacity="0.6"/>
+            <ellipse cx="50" cy="115" rx="14" ry="11" fill="none" stroke="#2E8B57" stroke-width="1.5"/>
+            <rect x="30" y="140" width="40" height="12" rx="2" fill="#F5F5F5"/>
+            <text x="50" y="149" text-anchor="middle" font-size="7" font-weight="700" fill="#888" font-family="Segoe UI,sans-serif">Alcon</text>
+          </svg>
+        </div>
+        <h3>Systane Ultra PF</h3>
+        <div class="family-label">Fast-Acting Relief</div>
+        <p>Moisture-rich formula for instant hydration. Contact lens safe, ideal for everyday screen-related dryness.</p>
+        <button class="family-cta" onclick="scrollToSection('riskSection')">Find Your Solution</button>
+      </div>
+      <!-- Hydration -->
+      <div class="family-card card-hydration fade-in">
+        <span class="family-badge">Long-Lasting</span>
+        <div class="family-pack">
+          <svg width="90" height="150" viewBox="0 0 100 170" fill="none">
+            <rect x="10" y="5" width="80" height="160" rx="8" fill="white" stroke="#D0D0D0" stroke-width="1"/>
+            <rect x="10" y="5" width="80" height="30" rx="8" fill="#00ACC1"/>
+            <text x="50" y="23" text-anchor="middle" font-size="12" font-weight="800" fill="white" font-family="Segoe UI,sans-serif">Systane®</text>
+            <rect x="18" y="42" width="64" height="16" rx="3" fill="#00ACC1"/>
+            <text x="50" y="53" text-anchor="middle" font-size="8" font-weight="800" fill="white" font-family="Segoe UI,sans-serif">HYDRATION</text>
+            <rect x="18" y="62" width="64" height="10" rx="2" fill="#FF8C00"/>
+            <text x="50" y="70" text-anchor="middle" font-size="6" font-weight="700" fill="white" font-family="Segoe UI,sans-serif">Preservative-Free</text>
+            <text x="50" y="86" text-anchor="middle" font-size="7" font-weight="700" fill="#00ACC1" font-family="Segoe UI,sans-serif">LONG-LASTING</text>
+            <ellipse cx="50" cy="115" rx="20" ry="16" fill="#E0F7FA" opacity="0.6"/>
+            <ellipse cx="50" cy="115" rx="14" ry="11" fill="none" stroke="#00ACC1" stroke-width="1.5"/>
+            <rect x="30" y="140" width="40" height="12" rx="2" fill="#F5F5F5"/>
+            <text x="50" y="149" text-anchor="middle" font-size="7" font-weight="700" fill="#888" font-family="Segoe UI,sans-serif">Alcon</text>
+          </svg>
+        </div>
+        <h3>Systane Hydration PF</h3>
+        <div class="family-label">Long-Lasting Hydration</div>
+        <p>Dual-action formula with hyaluronic acid for extended moisture. Ideal for post-surgery or specific dry eye needs.</p>
+        <button class="family-cta" onclick="scrollToSection('riskSection')">Find Your Solution</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     FOOTER
+     ============================================ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="logo-systane" style="color:white; font-size:24px;">Systane<span>®</span></span>
+        <p style="margin-top:12px;">Systane is the #1 global consumer brand of Artificial Tears. Powered by HP-Guar technology that adapts to your eyes' unique needs.</p>
+      </div>
+      <div class="footer-nahdi">
+        <div class="nahdi-placeholder">Al-Nahdi Logo</div>
+        <p>Available at Al-Nahdi pharmacies across KSA</p>
+        <p style="margin-top: 8px; font-size: 11px;">Arabic / RTL localization placeholder</p>
+      </div>
+    </div>
+    <div class="footer-disclaimer">
+      This tool is designed to enhance clarity in selecting the most suitable Systane® product based on the presented criteria. This is not to be used for diagnostic purposes. Consult your healthcare or eye care professional for use, precautions, warnings and contraindications.<br><br>
+      References: 1. Bickle K et al. Ophthalmol Ther 13, 481-494 (2024). 2. Silverstein S et al. Clin Ophthalmol. 2020;14:3167-3177. 3. Kesavan S et al. Macromolecules. 1992;25(7):2026-2032. 4. Springs CL. Dev. Ophthalmol. 2010;45:139-147. 5. Davitt WF. J Ocul Pharmacol Ther. 2010;26(4):347-353. 6. Rangarajan R. J Ocul Pharmacol Ther. 2015;31(8):491-7.<br><br>
+      © 2025 Alcon Inc. All rights reserved.
+    </div>
+  </div>
+</footer>
+
+<!-- ============================================
+     JAVASCRIPT
+     ============================================ -->
+<script>
+/* ============================================
+   URL PLACEHOLDERS
+   ============================================ */
+const NAHDI_ULTRA_URL = "#";
+const NAHDI_COMPLETE_URL = "#";
+const NAHDI_HYDRATION_URL = "#";
+const ULTRA_LEARN_MORE_URL = "#";
+const COMPLETE_LEARN_MORE_URL = "#";
+const HYDRATION_LEARN_MORE_URL = "#";
+
+/* ============================================
+   APP STATE
+   ============================================ */
+const state = {
+  riskFactor: null,
+  symptoms: [],
+  quizStep: 1,
+  quizAnswers: {},
+  recommendation: null
+};
+
+/* ============================================
+   UTILITY FUNCTIONS
+   ============================================ */
+function scrollToSection(id) {
+  const el = document.getElementById(id);
+  if (el) {
+    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+}
+
+function showSection(id) {
+  const el = document.getElementById(id);
+  if (el) {
+    el.style.display = 'block';
+    setTimeout(() => {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 100);
+  }
+}
+
+function hideSection(id) {
+  const el = document.getElementById(id);
+  if (el) el.style.display = 'none';
+}
+
+/* ============================================
+   RISK FACTOR SELECTION
+   ============================================ */
+function selectRisk(card, value) {
+  document.querySelectorAll('.risk-card').forEach(c => c.classList.remove('selected'));
+  card.classList.add('selected');
+  state.riskFactor = value;
+  
+  setTimeout(() => {
+    const symptomSection = document.getElementById('symptomSection');
+    symptomSection.style.display = 'block';
+    triggerFadeIn(symptomSection);
+    scrollToSection('symptomSection');
+  }, 400);
+}
+
+/* ============================================
+   SYMPTOM SELECTION
+   ============================================ */
+function toggleSymptom(chip) {
+  chip.classList.toggle('selected');
+  
+  const selected = document.querySelectorAll('.symptom-chip.selected');
+  state.symptoms = Array.from(selected).map(c => c.textContent);
+  
+  const btn = document.getElementById('startQuizBtn');
+  btn.disabled = state.symptoms.length === 0;
+}
+
+/* ============================================
+   QUIZ LOGIC
+   ============================================ */
+const quizQuestions = [
+  {
+    id: 'frequency',
+    question: 'How often do you have symptoms?',
+    helper: '',
+    options: ['1\u20133 times a week', 'Most of the time']
+  },
+  {
+    id: 'specific',
+    question: 'Do you have symptoms that need specific relief?',
+    helper: 'E.g. post surgery, medication induced dry eye',
+    options: ['No', 'Yes']
+  }
+];
+
+function startQuiz() {
+  state.quizStep = 1;
+  state.quizAnswers = {};
+  state.recommendation = null;
+  
+  hideSection('recommendSection');
+  showSection('quizSection');
+  renderQuizStep();
+}
+
+function renderQuizStep() {
+  const q = quizQuestions[state.quizStep - 1];
+  const totalSteps = needsSecondQuestion() ? 2 : 1;
+  const progress = (state.quizStep / totalSteps) * 100;
+  
+  document.getElementById('quizProgressFill').style.width = progress + '%';
+  
+  // Step dots
+  const indicator = document.getElementById('quizStepIndicator');
+  let dotsHTML = '';
+  for (let i = 1; i <= 2; i++) {
+    let cls = '';
+    if (i < state.quizStep) cls = 'done';
+    if (i === state.quizStep) cls = 'active';
+    dotsHTML += `<div class="step-dot ${cls}"></div>`;
+  }
+  indicator.innerHTML = dotsHTML;
+  
+  // Question body
+  const body = document.getElementById('quizBody');
+  const selected = state.quizAnswers[q.id] || null;
+  
+  body.innerHTML = `
+    <div style="animation: fadeSlideUp 0.4s ease;">
+      <h3 class="quiz-question">${q.question}</h3>
+      ${q.helper ? `<p class="quiz-helper">${q.helper}</p>` : '<div style="height:16px"></div>'}
+      <div class="quiz-options">
+        ${q.options.map(opt => `
+          <div class="quiz-option ${selected === opt ? 'selected' : ''}" onclick="selectQuizOption('${q.id}', '${opt}', this)">
+            ${opt}
+          </div>
+        `).join('')}
+      </div>
+      <div class="quiz-nav">
+        ${state.quizStep > 1 ? '<button class="btn-back" onclick="quizBack()">← Back</button>' : '<div></div>'}
+        <button class="btn-next" id="quizNextBtn" ${!selected ? 'disabled' : ''} onclick="quizNext()">
+          ${isLastStep() ? 'See My Recommendation' : 'Next →'}
+        </button>
+      </div>
+    </div>
+  `;
+}
+
+function needsSecondQuestion() {
+  return state.quizAnswers.frequency === 'Most of the time';
+}
+
+function isLastStep() {
+  if (state.quizStep === 1 && state.quizAnswers.frequency === '1\u20133 times a week') return true;
+  if (state.quizStep === 2) return true;
+  return false;
+}
+
+function selectQuizOption(qId, value, el) {
+  document.querySelectorAll('.quiz-option').forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+  state.quizAnswers[qId] = value;
+  
+  const nextBtn = document.getElementById('quizNextBtn');
+  if (nextBtn) nextBtn.disabled = false;
+}
+
+function quizNext() {
+  if (state.quizStep === 1) {
+    if (state.quizAnswers.frequency === '1\u20133 times a week') {
+      state.recommendation = 'ultra';
+      showRecommendation();
+      return;
+    } else {
+      state.quizStep = 2;
+      renderQuizStep();
+      return;
+    }
+  }
+  
+  if (state.quizStep === 2) {
+    if (state.quizAnswers.specific === 'No') {
+      state.recommendation = 'complete';
+    } else {
+      state.recommendation = 'hydration';
+    }
+    showRecommendation();
+  }
+}
+
+function quizBack() {
+  if (state.quizStep > 1) {
+    state.quizStep--;
+    renderQuizStep();
+  }
+}
+
+/* ============================================
+   RECOMMENDATION RENDERING
+   ============================================ */
+const products = {
+  ultra: {
+    name: 'Systane Ultra Preservative-Free',
+    tagline: 'Fast-acting relief for more occasional dry eye symptoms.',
+    color: '#2E8B57',
+    colorLight: '#E8F5E9',
+    themeClass: 'reco-ultra',
+    benefits: [
+      'Fast-acting dry eye relief from the first drop',
+      'Moisture-rich formula for instant hydration',
+      'Contact lens safe for everyday use',
+      'Ideal for screen time, air quality, and seasonal dryness',
+      'Powered by HP-Guar adaptive technology'
+    ],
+    buyUrl: NAHDI_ULTRA_URL,
+    learnUrl: ULTRA_LEARN_MORE_URL,
+    packSVG: `<svg width="140" height="260" viewBox="0 0 140 260" fill="none">
+      <rect x="10" y="5" width="120" height="250" rx="10" fill="white" stroke="#D0D0D0" stroke-width="1.5"/>
+      <rect x="10" y="5" width="120" height="44" rx="10" fill="#2E8B57"/>
+      <text x="70" y="30" text-anchor="middle" font-size="16" font-weight="800" fill="white" font-family="Segoe UI,sans-serif">Systane®</text>
+      <rect x="22" y="58" width="96" height="22" rx="4" fill="#2E8B57"/>
+      <text x="70" y="73" text-anchor="middle" font-size="13" font-weight="800" fill="white" font-family="Segoe UI,sans-serif">ULTRA</text>
+      <text x="70" y="92" text-anchor="middle" font-size="8" fill="#888" font-family="Segoe UI,sans-serif">Lubricant Eye Drops</text>
+      <rect x="22" y="98" width="96" height="14" rx="3" fill="#FF8C00"/>
+      <text x="70" y="108" text-anchor="middle" font-size="8" font-weight="700" fill="white" font-family="Segoe UI,sans-serif">Preservative-Free</text>
+      <text x="70" y="128" text-anchor="middle" font-size="10" font-weight="800" fill="#2E8B57" font-family="Segoe UI,sans-serif">FAST ACTING</text>
+      <text x="70" y="140" text-anchor="middle" font-size="8" fill="#666" font-family="Segoe UI,sans-serif">Dry Eye Relief</text>
+      <text x="70" y="155" text-anchor="middle" font-size="7" fill="#2E8B57" font-family="Segoe UI,sans-serif">Moisture rich formula</text>
+      <text x="70" y="166" text-anchor="middle" font-size="7" fill="#2E8B57" font-family="Segoe UI,sans-serif">Instantly hydrates</text>
+      <ellipse cx="70" cy="196" rx="30" ry="22" fill="#E8F5E9" opacity="0.6"/>
+      <ellipse cx="70" cy="196" rx="20" ry="16" fill="none" stroke="#2E8B57" stroke-width="2"/>
+      <circle cx="70" cy="196" r="7" fill="#2E8B57" opacity="0.2"/>
+      <rect x="38" y="228" width="64" height="16" rx="3" fill="#F5F5F5"/>
+      <text x="70" y="239" text-anchor="middle" font-size="9" font-weight="700" fill="#888" font-family="Segoe UI,sans-serif">Alcon</text>
+    </svg>`
+  },
+  complete: {
+    name: 'Systane Complete Preservative-Free',
+    tagline: 'Clinically proven multi-symptom relief for symptoms you experience most of the time.',
+    color: '#5C2D91',
+    colorLight: '#F3E8FF',
+    themeClass: 'reco-complete',
+    benefits: [
+      'Clinically proven multi-symptom dry eye relief',
+      'All-in-one formula for all types of dry eye',
+      'Up to 8 hours of sustained relief from the first drop',
+      'Can be used before and after wearing contact lenses',
+      'Powered by HP-Guar adaptive technology'
+    ],
+    buyUrl: NAHDI_COMPLETE_URL,
+    learnUrl: COMPLETE_LEARN_MORE_URL,
+    packSVG: `<svg width="140" height="260" viewBox="0 0 140 260" fill="none">
+      <rect x="10" y="5" width="120" height="250" rx="10" fill="white" stroke="#D0D0D0" stroke-width="1.5"/>
+      <rect x="10" y="5" width="120" height="44" rx="10" fill="#5C2D91"/>
+      <text x="70" y="30" text-anchor="middle" font-size="16" font-weight="800" fill="white" font-family="Segoe UI,sans-serif">Systane®</text>
+      <circle cx="30" cy="30" r="12" fill="rgba(255,255,255,0.15)"/>
+      <text x="30" y="27" text-anchor="middle" font-size="8" font-weight="800" fill="white" font-family="Segoe UI,sans-serif">8</text>
+      <text x="30" y="34" text-anchor="middle" font-size="5" font-weight="700" fill="white" font-family="Segoe UI,sans-serif">hr</text>
+      <rect x="22" y="58" width="96" height="22" rx="4" fill="#5C2D91"/>
+      <text x="70" y="73" text-anchor="middle" font-size="12" font-weight="900" fill="white" font-family="Segoe UI,sans-serif">COMPLETE</text>
+      <text x="70" y="92" text-anchor="middle" font-size="8" fill="#888" font-family="Segoe UI,sans-serif">Lubricant Eye Drops</text>
+      <rect x="22" y="98" width="96" height="14" rx="3" fill="#FF8C00"/>
+      <text x="70" y="108" text-anchor="middle" font-size="8" font-weight="700" fill="white" font-family="Segoe UI,sans-serif">Preservative-Free</text>
+      <text x="70" y="128" text-anchor="middle" font-size="10" font-weight="800" fill="#5C2D91" font-family="Segoe UI,sans-serif">MULTI-SYMPTOM</text>
+      <text x="70" y="140" text-anchor="middle" font-size="8" fill="#666" font-family="Segoe UI,sans-serif">Dry Eye Relief</text>
+      <text x="70" y="155" text-anchor="middle" font-size="7" fill="#5C2D91" font-family="Segoe UI,sans-serif">All-in-One formula</text>
+      <text x="70" y="166" text-anchor="middle" font-size="7" fill="#5C2D91" font-family="Segoe UI,sans-serif">For all types of dry eyes</text>
+      <ellipse cx="70" cy="196" rx="30" ry="22" fill="#F3E8FF" opacity="0.6"/>
+      <ellipse cx="70" cy="196" rx="20" ry="16" fill="none" stroke="#5C2D91" stroke-width="2"/>
+      <circle cx="70" cy="196" r="7" fill="#5C2D91" opacity="0.2"/>
+      <circle cx="70" cy="196" r="3" fill="#5C2D91" opacity="0.4"/>
+      <rect x="38" y="228" width="64" height="16" rx="3" fill="#F5F5F5"/>
+      <text x="70" y="239" text-anchor="middle" font-size="9" font-weight="700" fill="#888" font-family="Segoe UI,sans-serif">Alcon</text>
+    </svg>`
+  },
+  hydration: {
+    name: 'Systane Hydration Preservative-Free',
+    tagline: 'Long-lasting hydration for symptoms that need specific relief.',
+    color: '#00ACC1',
+    colorLight: '#E0F7FA',
+    themeClass: 'reco-hydration',
+    benefits: [
+      'Long-lasting dry eye relief with extended moisture',
+      'Dual-action formula with HP-Guar and hyaluronic acid',
+      '2X greater hydration vs. hyaluronic acid alone',
+      'Ideal for post-surgery and medication-induced dry eye',
+      'Preservative-free for sensitive eyes'
+    ],
+    buyUrl: NAHDI_HYDRATION_URL,
+    learnUrl: HYDRATION_LEARN_MORE_URL,
+    packSVG: `<svg width="140" height="260" viewBox="0 0 140 260" fill="none">
+      <rect x="10" y="5" width="120" height="250" rx="10" fill="white" stroke="#D0D0D0" stroke-width="1.5"/>
+      <rect x="10" y="5" width="120" height="44" rx="10" fill="#00ACC1"/>
+      <text x="70" y="30" text-anchor="middle" font-size="16" font-weight="800" fill="white" font-family="Segoe UI,sans-serif">Systane®</text>
+      <rect x="22" y="58" width="96" height="22" rx="4" fill="#00ACC1"/>
+      <text x="70" y="73" text-anchor="middle" font-size="10" font-weight="800" fill="white" font-family="Segoe UI,sans-serif">HYDRATION</text>
+      <text x="70" y="92" text-anchor="middle" font-size="8" fill="#888" font-family="Segoe UI,sans-serif">Lubricant Eye Drops</text>
+      <rect x="22" y="98" width="96" height="14" rx="3" fill="#FF8C00"/>
+      <text x="70" y="108" text-anchor="middle" font-size="8" font-weight="700" fill="white" font-family="Segoe UI,sans-serif">Preservative-Free</text>
+      <text x="70" y="128" text-anchor="middle" font-size="10" font-weight="800" fill="#00ACC1" font-family="Segoe UI,sans-serif">LONG-LASTING</text>
+      <text x="70" y="140" text-anchor="middle" font-size="8" fill="#666" font-family="Segoe UI,sans-serif">Dry Eye Relief</text>
+      <text x="70" y="155" text-anchor="middle" font-size="7" fill="#00ACC1" font-family="Segoe UI,sans-serif">Extended hydration formula</text>
+      <text x="70" y="166" text-anchor="middle" font-size="7" fill="#00ACC1" font-family="Segoe UI,sans-serif">Contains Hyaluronic Acid</text>
+      <ellipse cx="70" cy="196" rx="30" ry="22" fill="#E0F7FA" opacity="0.6"/>
+      <ellipse cx="70" cy="196" rx="20" ry="16" fill="none" stroke="#00ACC1" stroke-width="2"/>
+      <circle cx="70" cy="196" r="7" fill="#00ACC1" opacity="0.2"/>
+      <rect x="38" y="228" width="64" height="16" rx="3" fill="#F5F5F5"/>
+      <text x="70" y="239" text-anchor="middle" font-size="9" font-weight="700" fill="#888" font-family="Segoe UI,sans-serif">Alcon</text>
+    </svg>`
+  }
+};
+
+function getWhyText() {
+  const symptoms = state.symptoms.length > 0 ? state.symptoms.slice(0, 4).join(', ') : 'your selected symptoms';
+  const freq = state.quizAnswers.frequency || '';
+  
+  if (state.recommendation === 'ultra') {
+    return `Based on your symptoms (${symptoms}) and the fact that you experience them ${freq.toLowerCase()}, Systane Ultra PF is designed to provide fast-acting relief for occasional dry eye triggered by everyday factors like screen use and environmental conditions.`;
+  }
+  if (state.recommendation === 'complete') {
+    return `Since you experience symptoms like ${symptoms} most of the time without needing specific post-procedure care, Systane Complete PF's all-in-one multi-symptom formula is designed to provide comprehensive relief for up to 8 hours.`;
+  }
+  if (state.recommendation === 'hydration') {
+    return `Given that you experience symptoms like ${symptoms} frequently and need specific relief (such as post-surgery or medication-related dry eye), Systane Hydration PF's dual-action formula with hyaluronic acid is designed for extended, long-lasting moisture.`;
+  }
+  return '';
+}
+
+function showRecommendation() {
+  hideSection('quizSection');
+  
+  const product = products[state.recommendation];
+  const recoSection = document.getElementById('recommendSection');
+  const recoContent = document.getElementById('recoContent');
+  
+  recoContent.innerHTML = `
+    <div class="reco-card ${product.themeClass}">
+      <div class="reco-header">
+        <h2>Your Recommended Solution</h2>
+        <h3>${product.name}</h3>
+        <p class="reco-tagline">${product.tagline}</p>
+      </div>
+      <div class="reco-body">
+        <div class="reco-pack-visual">
+          ${product.packSVG}
+        </div>
+        <div class="reco-details">
+          <ul class="reco-benefits">
+            ${product.benefits.map(b => `<li>${b}</li>`).join('')}
+          </ul>
+          <div class="reco-why">
+            <h4>Why This Was Recommended</h4>
+            <p>${getWhyText()}</p>
+          </div>
+          <div class="reco-ctas">
+            <a href="${product.buyUrl}" class="btn-buy">Buy on Al-Nahdi</a>
+            <a href="${product.learnUrl}" class="btn-learn">Learn About This Product</a>
+            <button class="btn-retake" onclick="retakeQuiz()">Retake Quiz</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+  
+  recoSection.style.display = 'block';
+  setTimeout(() => {
+    scrollToSection('recommendSection');
+  }, 100);
+}
+
+function retakeQuiz() {
+  state.riskFactor = null;
+  state.symptoms = [];
+  state.quizStep = 1;
+  state.quizAnswers = {};
+  state.recommendation = null;
+  
+  // Reset UI
+  document.querySelectorAll('.risk-card').forEach(c => c.classList.remove('selected'));
+  document.querySelectorAll('.symptom-chip').forEach(c => c.classList.remove('selected'));
+  document.getElementById('startQuizBtn').disabled = true;
+  
+  hideSection('quizSection');
+  hideSection('recommendSection');
+  hideSection('symptomSection');
+  
+  scrollToSection('riskSection');
+}
+
+/* ============================================
+   SCROLL ANIMATIONS
+   ============================================ */
+function triggerFadeIn(parent) {
+  const els = parent ? parent.querySelectorAll('.fade-in') : document.querySelectorAll('.fade-in');
+  els.forEach(el => {
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight - 60) {
+      el.classList.add('visible');
+    }
+  });
+}
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  triggerFadeIn();
+});
+
+window.addEventListener('scroll', () => triggerFadeIn(), { passive: true });
+</script>
+</body>
+</html>
